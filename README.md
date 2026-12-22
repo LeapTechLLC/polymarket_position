@@ -33,3 +33,7 @@ Open `http://localhost:3000`. Public endpoints require no key. Optional `POLYMAR
 ## Safety and data
 
 Wallet addresses are saved in that browser's local storage and sent to this app's read-only API route to retrieve positions. No private key is requested, stored, or transmitted. Trading and transfers are not implemented. Any market-management links open the official Polymarket site, where the user acts independently. Perps response fields do not include a mark/current price, so none is fabricated.
+
+## Troubleshooting
+
+If Prediction Markets displays no positions, confirm that you entered the Polymarket proxy wallet address associated with the account. The dashboard handles the Data API v2 `{ data: [...] }` response and its `current_size`, `current_price`, and `unrealized_pnl` fields. If Perps reports “account not found”, Polymarket's public Perps API did not find a Perps profile for that address; use the address linked to your Perps profile, or check whether Perps has been initialized for that account. Prediction Markets and Perps can legitimately resolve differently for a wallet.
