@@ -36,7 +36,7 @@ Wallet addresses are saved in that browser's local storage and sent to this app'
 
 ## Troubleshooting
 
-If Prediction Markets displays no positions, confirm that you entered the Polymarket proxy wallet address associated with the account. The dashboard handles the Data API v2 `{ data: [...] }` response and its `current_size`, `current_price`, and `unrealized_pnl` fields. If Perps reports “account not found”, Polymarket's public Perps API did not find a Perps profile for that address; use the address linked to your Perps profile, or check whether Perps has been initialized for that account. Prediction Markets and Perps can legitimately resolve differently for a wallet.
+If Prediction Markets displays no positions, confirm that you entered the Polymarket proxy wallet address associated with the account. The dashboard handles the Data API v2 `{ data: [...] }` response and its `current_size`, `current_price`, and `unrealized_pnl` fields. If Perps reports “account not found”, check the public registration endpoint status in the dashboard. Perps requires the Perps account owner wallet address; this can differ from the prediction-market proxy wallet. Use the 0x address of the wallet connected to Polymarket, not a proxy wallet, market, or contract address. The dashboard checks registration using Polymarket’s public `/v1/info/registered` endpoint. Prediction Markets and Perps can legitimately resolve differently for a wallet.
 
 ## P&L and ROI
 
