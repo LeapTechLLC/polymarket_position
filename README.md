@@ -1,0 +1,35 @@
+# Polymarket Position Monitor
+
+A non-custodial, read-only dashboard for Polymarket Prediction Markets and Perps. It reads public wallet data; it never asks for private keys, signs messages, submits trades, closes positions, or transfers funds.
+
+## Features
+
+- Track multiple wallet addresses in browser local storage, switch and remove them.
+- Prediction Markets: official Data API v2 `GET /v2/positions?user={wallet}`.
+- Perps: public, unauthenticated `GET /v1/info/portfolio?address={wallet}`.
+- Manual refresh and optional 30-second polling. The public portfolio endpoint has no wallet-specific positions WebSocket documented, so polling is used rather than claiming a nonexistent stream.
+- Close/trade links and fund-transfer entry point leave the app and open Polymarket.
+- Responsive dark interface; API timeout and bounded retry behavior.
+
+## Local setup
+
+Requires Node.js 20+ and pnpm 10/11.
+
+```bash
+pnpm install
+cp .env.example .env.local
+pnpm dev
+```
+
+Open `http://localhost:3000`. Public endpoints require no key. Optional `POLYMARKET_DATA_API_BASE` and `POLYMARKET_PERPS_API_BASE` variables can override API hosts on the server. Do not add secrets or wallet private keys. `.env.local` is gitignored.
+
+## Deploy to Vercel
+
+1. Import `LeapTechLLC/polymarket_position` in Vercel.
+2. Select Next.js; the included `vercel.json` specifies install/build commands and the API function timeout.
+3. No environment variables are required for public API usage. If using endpoint overrides, set the two optional variables in Vercel Project Settings, never with a `NEXT_PUBLIC_` prefix.
+4. Deploy. The application is entirely serverless; `/api/positions` proxies and normalizes public responses.
+
+## Safety and data
+
+Wallet addresses are saved in that browser's local storage and sent to this app's read-only API route to retrieve positions. No private key is requested, stored, or transmitted. Trading and transfers are not implemented. Any market-management links open the official Polymarket site, where the user acts independently. Perps response fields do not include a mark/current price, so none is fabricated.
