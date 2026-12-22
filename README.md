@@ -37,3 +37,7 @@ Wallet addresses are saved in that browser's local storage and sent to this app'
 ## Troubleshooting
 
 If Prediction Markets displays no positions, confirm that you entered the Polymarket proxy wallet address associated with the account. The dashboard handles the Data API v2 `{ data: [...] }` response and its `current_size`, `current_price`, and `unrealized_pnl` fields. If Perps reports “account not found”, Polymarket's public Perps API did not find a Perps profile for that address; use the address linked to your Perps profile, or check whether Perps has been initialized for that account. Prediction Markets and Perps can legitimately resolve differently for a wallet.
+
+## P&L and ROI
+
+Prediction position ROI is displayed as percentage points from the Data API `percent_pnl` field (or unrealized P&L divided by cost basis when that field is unavailable). The summary ROI is total unrealized P&L divided by summed position cost basis. Perps position ROI uses the API `return_on_equity` ratio. If the underlying API does not provide a reliable denominator, the summary shows `ROI —` rather than inventing one.

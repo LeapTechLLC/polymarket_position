@@ -3,3 +3,5 @@
 .info{margin:10px;padding:11px 14px;color:#f1d994;background:#2a2515;border:1px solid #554926;border-radius:7px;font-size:12px;line-height:1.55}
 
 .open-link{display:inline-flex;align-items:center;gap:6px;padding:6px 9px;border:1px solid #356046;border-radius:7px;background:#14251b;color:#9cf2c5;text-decoration:none;font-size:11px;white-space:nowrap}.open-link:hover{background:#1c3828;border-color:#5b9d73}.info a{color:#a8f2c9;text-decoration:underline;margin-left:4px}.info b{display:block;margin-bottom:4px}
+
+.subvalue{display:block;font-size:12px;font-weight:600;margin-top:5px}.muted.subvalue{color:var(--muted)}
